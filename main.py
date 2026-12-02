@@ -626,6 +626,9 @@ class Game:
             (names[2], (40, 185, 80), 0.87),
             (names[3], (175, 80, 205), 0.84),
         ]
+        # Synthesize 'rows' to satisfy the zip, using the index as 'row' for distance calculation
+        # and a randomized float for 'off' (offset).
+        rows = [(i, random.uniform(-1, 1)) for i in range(len(specs))]
 
         self.ai = []
         for (name, col, skill), (row, off) in zip(specs, rows):
@@ -636,7 +639,7 @@ class Game:
                 off,
                 skill + random.uniform(-0.015, 0.015),
             )
-            c.lane = random.choice([-0.6, -0.25, 0.25, 0.6]) if row else off
+            c.lane = random.choice([-0.6, -0.25, 0.25, 0.6]) if row > 0 else off
             self.ai.append(c)
         self.player = Car(
             "YOU", (35, 100, 235), -SEG_LEN * (4 + 5 * 2), -0.5, player=True
